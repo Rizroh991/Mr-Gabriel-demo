@@ -1,0 +1,13 @@
+images {
+  image: "/main/ammo.png"
+}
+images {
+  image: "/main/Bacground_sample.png"
+}
+images {
+  image: "/main/enemy.png"
+}
+images {
+  image: "/main/player.png"
+}
+extrude_borders: 2

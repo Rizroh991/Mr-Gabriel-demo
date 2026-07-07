@@ -1,0 +1,153 @@
+name: "main"
+instances {
+  id: "en"
+  prototype: "/main/en.go"
+  position {
+    x: -26.0
+    y: 507.0
+  }
+  scale3 {
+    x: 5.0
+    y: 5.0
+  }
+}
+instances {
+  id: "ammo"
+  prototype: "/main/bullet.go"
+  position {
+    x: -104.0
+    y: -229.0
+    z: 0.1
+  }
+  scale3 {
+    x: 2.0
+    y: 2.0
+    z: 0.2
+  }
+}
+instances {
+  id: "player"
+  prototype: "/main/player.go"
+  position {
+    x: -202.0
+    y: -376.0
+  }
+  scale3 {
+    x: 5.0
+    y: 5.0
+    z: 0.2
+  }
+}
+instances {
+  id: "bac"
+  prototype: "/main/bac.go"
+  position {
+    x: 1.0
+    y: 77.0
+  }
+  scale3 {
+    x: 13.0
+    y: 7.0
+    z: 0.1
+  }
+}
+instances {
+  id: "spawner"
+  prototype: "/main/spawner.go"
+}
+instances {
+  id: "hud"
+  prototype: "/main/hud.go"
+  position {
+    x: -7.0
+    y: 87.0
+  }
+}
+scale_along_z: 0
+embedded_instances {
+  id: "camera"
+  data: "embedded_components {\n"
+  "  id: \"camera\"\n"
+  "  type: \"camera\"\n"
+  "  data: \"aspect_ratio: 1.0\\n"
+  "fov: 0.7854\\n"
+  "near_z: -1.0\\n"
+  "far_z: 1.0\\n"
+  "orthographic_projection: 1\\n"
+  "orthographic_mode: ORTHO_MODE_AUTO_COVER\\n"
+  "\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "left wall"
+  data: "embedded_components {\n"
+  "  id: \"collisionobject\"\n"
+  "  type: \"collisionobject\"\n"
+  "  data: \"type: COLLISION_OBJECT_TYPE_STATIC\\n"
+  "mass: 0.0\\n"
+  "friction: 0.1\\n"
+  "restitution: 0.5\\n"
+  "group: \\\"wall\\\"\\n"
+  "mask: \\\"player\\\"\\n"
+  "embedded_collision_shape {\\n"
+  "  shapes {\\n"
+  "    shape_type: TYPE_BOX\\n"
+  "    position {\\n"
+  "      x: -325.0\\n"
+  "      y: -346.0\\n"
+  "    }\\n"
+  "    rotation {\\n"
+  "    }\\n"
+  "    index: 0\\n"
+  "    count: 3\\n"
+  "  }\\n"
+  "  data: 60.0\\n"
+  "  data: 375.0\\n"
+  "  data: 10.0\\n"
+  "}\\n"
+  "event_collision: false\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 696.0
+    y: -11.0
+  }
+}
+embedded_instances {
+  id: "right wall"
+  data: "embedded_components {\n"
+  "  id: \"collisionobject\"\n"
+  "  type: \"collisionobject\"\n"
+  "  data: \"type: COLLISION_OBJECT_TYPE_STATIC\\n"
+  "mass: 0.0\\n"
+  "friction: 0.1\\n"
+  "restitution: 0.5\\n"
+  "group: \\\"wall\\\"\\n"
+  "mask: \\\"player\\\"\\n"
+  "embedded_collision_shape {\\n"
+  "  shapes {\\n"
+  "    shape_type: TYPE_BOX\\n"
+  "    position {\\n"
+  "      x: -325.0\\n"
+  "      y: -346.0\\n"
+  "    }\\n"
+  "    rotation {\\n"
+  "    }\\n"
+  "    index: 0\\n"
+  "    count: 3\\n"
+  "  }\\n"
+  "  data: 60.0\\n"
+  "  data: 375.0\\n"
+  "  data: 10.0\\n"
+  "}\\n"
+  "event_collision: false\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: -50.0
+    y: -24.0
+  }
+}

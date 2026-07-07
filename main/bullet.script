@@ -1,0 +1,16 @@
+-- Atur kecepatan peluru (bisa kamu sesuaikan)
+go.property("speed", 500)
+
+function update(self, dt)
+	-- Ambil posisi peluru saat ini
+	local pos = go.get_position()
+
+	-- Gerakkan peluru ke atas (sumbu Y positif)
+	pos.y = pos.y + self.speed * dt
+	go.set_position(pos)
+
+	-- Hapus peluru jika sudah keluar dari batas atas layar (misal batasnya koordinat 800)
+	if pos.y > 800 then
+		go.delete()
+	end
+end

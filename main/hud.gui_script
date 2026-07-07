@@ -1,0 +1,29 @@
+function init(self)
+	self.score = 0
+	gui.set_text(gui.get_node("gameover_text"), "")
+	gui.set_text(gui.get_node("pause_text"), "")
+end
+
+function update(self, dt)
+	gui.set_text(gui.get_node("score_text"), "Score: " .. self.score)
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("update_score") then
+		print("HUD: menerima update_score = " .. message.score)
+		self.score = message.score
+	end
+
+	if message_id == hash("show_game_over") then
+		print("HUD: menerima show_game_over")
+		gui.set_text(gui.get_node("gameover_text"), "GAME OVER\nScore: " .. message.final_score)
+		gui.set_text(gui.get_node("pause_text"), "pause")
+	end
+	if message_id == hash("show_pause") then
+		gui.set_text(gui.get_node("pause_text"), "PAUSED")
+	end
+
+	if message_id == hash("hide_pause") then
+		gui.set_text(gui.get_node("pause_text"), "")
+	end
+end

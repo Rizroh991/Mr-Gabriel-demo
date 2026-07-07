@@ -1,0 +1,14 @@
+function init(self)
+	self.spawn_timer = 0
+	self.spawn_interval = 1.5 -- jeda spawn musuh, detik
+end
+
+function update(self, dt)
+	self.spawn_timer = self.spawn_timer + dt
+	if self.spawn_timer >= self.spawn_interval then
+		self.spawn_timer = 0
+		local x = math.random(-288, 278) -- sesuaikan lebar layar kamu
+		local y = 600 -- posisi atas layar, sesuaikan tinggi kamu
+		factory.create("#enemy", vmath.vector3(x, y, 0.2)) -- Z 0.1 biar konsisten sama konvensi kita
+	end
+end
